@@ -2,14 +2,14 @@
 layout: page
 permalink: /teaching/
 title: teaching
-description: Course materials, schedules, and resources for classes taught.
-nav: false
-nav_order: 6
-calendar: true
+description: course materials and resources for students.
+nav: true
+nav_order: 5
 ---
 
-This page displays a collection of courses with detailed schedules, materials, and resources. You can organize your courses by years, terms, or topics.
+## 20806 — Introduction à l'économétrie / Introduction to Econometrics
 
-{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}
+HEC Montréal. Slides, problem sets and grades are on [ZoneCours](https://zonecours2.hec.ca).
 
-{% include courses.liquid %}
+- [Data sources](/teaching/data/): where to find data for your term paper
+- [R](/teaching/r/): installing and learning R
