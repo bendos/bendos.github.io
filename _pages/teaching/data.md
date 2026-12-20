@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /teaching/data/
-title: data
-description: where to find data. Sources marked ★ are new.
+title: données
+description: où trouver des données. Les sources marquées ★ sont nouvelles.
 nav: false
 ---
 
@@ -11,13 +11,13 @@ nav: false
 - [Amazon Public Data Sets](https://aws.amazon.com/datasets/)
 - [Analyze Survey Data for Free](http://asdfree.com)
 - [Bibliothèque HEC Montréal](https://www.hec.ca/biblio/banques-de-donnees/index.html)
-- [data.gov (U.S.)](https://www.data.gov)
+- [data.gov (É.-U.)](https://www.data.gov)
 - [DBnomics](https://db.nomics.world/)
 - [devecondata](http://devecondata.blogspot.ca)
 - [Données Québec](https://www.donneesquebec.ca/fr/)
 - [Données statistiques et géographiques](http://ivt.bibl.ulaval.ca)
 - [European Union Data Portal](http://data.europa.eu/euodp/en/data/)
-- [Eurostat](https://ec.europa.eu/eurostat/web/microdata/public-microdata) (microdata) ★
+- [Eurostat](https://ec.europa.eu/eurostat/web/microdata/public-microdata) (microdonnées) ★
 - [FRED](https://fred.stlouisfed.org/tags/series)
 - [Gapminder](https://www.gapminder.org/data/)
 - [Google Dataset Search](https://datasetsearch.research.google.com)
@@ -33,4 +33,4 @@ nav: false
 - [World Management Survey](http://worldmanagementsurvey.org/)
 - [WorldData.AI](https://worlddata.ai)
 
-[← teaching](/teaching/)
+[← retour](/teaching/)

@@ -2,14 +2,14 @@
 layout: page
 permalink: /teaching/
 title: teaching
-description: course materials and resources for students.
+description: matériel de cours et ressources pour les étudiants.
 nav: true
 nav_order: 5
 ---
 
-## 20806 — Introduction à l'économétrie / Introduction to Econometrics
+## 20806 — Introduction à l'économétrie
 
-HEC Montréal. Slides, problem sets and grades are on [ZoneCours](https://zonecours2.hec.ca).
+HEC Montréal. Les diapositives, les exercices et les notes sont sur [ZoneCours](https://zonecours2.hec.ca).
 
-- [Data sources](/teaching/data/): where to find data for your term paper
-- [R](/teaching/r/): installing and learning R
+- [Données](/teaching/data/) : où trouver des données pour votre travail de session
+- [R](/teaching/r/) : installer et apprendre R
