@@ -1,10 +1,15 @@
 ---
 layout: page
 permalink: /teaching/
-title: enseignement
-redirect: /enseignement/
-nav: false
-sitemap: false
+title: teaching
+description: matériel de cours et ressources pour les étudiants.
+nav: true
+nav_order: 5
 ---
 
-Cette page a déménagé : [/enseignement/](/enseignement/)
+## 20806 — Introduction à l'économétrie
+
+HEC Montréal. Les diapositives, les exercices et les notes sont sur [ZoneCours](https://zonecours2.hec.ca).
+
+- [Données](/teaching/data/) : où trouver des données pour votre travail de session
+- [R](/teaching/r/) : installer et apprendre R
