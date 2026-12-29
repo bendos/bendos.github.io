@@ -1,33 +1,33 @@
 * Introduction à l'économétrie (20806) - Thème 9
-* Données : données du cours (panel de 588 hommes suivis pendant 5 ans)
+* Données : Wooldridge, Introductory Econometrics, https://cran.r-project.org/package=wooldridge
 * Données du cours (dossier Dropbox) : https://www.dropbox.com/scl/fo/fe9rcvy6j6m3camz3zjur/AHqp6-cYWvzjM8f19rJmhQE?rlkey=tpshisu0mp4pqd7iasjfn4fr2&dl=0
-* Salaires (lw), statut syndical (union), état matrimonial (sm), scolarité (schl).
-* Téléchargez les données, puis placez le fichier union.dta dans votre répertoire de travail.
+* Salaires de 545 hommes américains suivis de 1980 à 1987 (Vella et Verbeek, 1998; fichier WAGEPAN).
+* Téléchargez les données, puis placez le fichier wagepan.dta dans votre répertoire de travail.
 
 capture log close
 
 log using "theme9.log", replace
 
-use "union.dta", clear
+use "wagepan.dta", clear
 
-describe
+describe lwage union married educ black hisp exper expersq
 
-summarize
+summarize lwage union married educ black hisp exper expersq
 
-xtset obsid year
+xtset nr year
 
 xtdescribe
 
 ** MCO joints
-regress lw age agesq schl race sm south1 union
+regress lwage union married educ black hisp exper expersq i.year
 
 ** Effets aléatoires
-xtreg lw age agesq schl race sm south1 union, re
+xtreg lwage union married educ black hisp exper expersq i.year, re
 
 estimates store resultats_ea
 
 ** Effets fixes
-xtreg lw age agesq schl race sm south1 union, fe
+xtreg lwage union married educ black hisp exper expersq i.year, fe
 
 estimates store resultats_ef
 
@@ -35,6 +35,6 @@ estimates store resultats_ef
 hausman resultats_ef resultats_ea
 
 ** Effets fixes, écarts-types groupés par individu
-xtreg lw age agesq schl race sm south1 union, fe vce(cluster obsid)
+xtreg lwage union married educ black hisp exper expersq i.year, fe vce(cluster nr)
 
 log close

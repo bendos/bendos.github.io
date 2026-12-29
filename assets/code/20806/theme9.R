@@ -1,33 +1,33 @@
 # Introduction à l'économétrie (20806) - Thème 9
-# Données : données du cours (panel de 588 hommes suivis pendant 5 ans)
+# Données : Wooldridge, Introductory Econometrics, https://cran.r-project.org/package=wooldridge
 # Données du cours (dossier Dropbox) : https://www.dropbox.com/scl/fo/fe9rcvy6j6m3camz3zjur/AHqp6-cYWvzjM8f19rJmhQE?rlkey=tpshisu0mp4pqd7iasjfn4fr2&dl=0
-# Salaires (lw), statut syndical (union), état matrimonial (sm), scolarité (schl).
-# Téléchargez les données, puis placez le fichier union.csv dans votre répertoire de travail.
+# Salaires de 545 hommes américains suivis de 1980 à 1987 (Vella et Verbeek, 1998; fichier WAGEPAN).
+# Téléchargez les données, puis placez le fichier wagepan.csv dans votre répertoire de travail.
 
 # install.packages(c("plm", "lmtest"))
 library(plm)
 library(lmtest)
 
-union = read.table("union.csv", header = TRUE, sep = ',')
+wagepan = read.table("wagepan.csv", header = TRUE, sep = ',')
 
-summary(union)
+summary(wagepan[, c("lwage", "union", "married", "educ", "black", "hisp", "exper", "expersq")])
 
 # MCO joints
-union.ols = lm(lw ~ age + agesq + schl + race + sm + south1 + union, data=union)
-summary(union.ols)
+wagepan.ols = lm(lwage ~ union + married + educ + black + hisp + exper + expersq + factor(year), data=wagepan)
+summary(wagepan.ols)
 
-union.p <- pdata.frame(union, index = c("obsid", "year"))
+wagepan.p <- pdata.frame(wagepan, index = c("nr", "year"))
 
 # Effets aléatoires
-union.re <- plm(lw ~ age + agesq + schl + race + sm + south1 + union, data = union.p, model = "random")
-summary(union.re)
+wagepan.re <- plm(lwage ~ union + married + educ + black + hisp + exper + expersq + factor(year), data = wagepan.p, model = "random")
+summary(wagepan.re)
 
 # Effets fixes
-union.fe <- plm(lw ~ age + agesq + schl + race + sm + south1 + union, data = union.p, model = "within")
-summary(union.fe)
+wagepan.fe <- plm(lwage ~ union + married + educ + black + hisp + exper + expersq + factor(year), data = wagepan.p, model = "within")
+summary(wagepan.fe)
 
 # Test de Hausman
-phtest(union.fe, union.re)
+phtest(wagepan.fe, wagepan.re)
 
 # Effets fixes, écarts-types groupés par individu
-coeftest(union.fe, vcov = vcovHC(union.fe, type = "HC1", cluster = "group"))
+coeftest(wagepan.fe, vcov = vcovHC(wagepan.fe, type = "HC1", cluster = "group"))
