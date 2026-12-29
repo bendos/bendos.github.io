@@ -1,5 +1,6 @@
 * Introduction à l'économétrie (20806) - Thème 2
 * Données : Gapminder, https://www.gapminder.org/data/
+* Données du cours (dossier Dropbox) : https://www.dropbox.com/scl/fo/fe9rcvy6j6m3camz3zjur/AHqp6-cYWvzjM8f19rJmhQE?rlkey=tpshisu0mp4pqd7iasjfn4fr2&dl=0
 * Consommation d'alcool (litres par habitant) et PIB par habitant, par pays.
 * Téléchargez les données, puis placez le fichier alcohol.dta dans votre répertoire de travail.
 
